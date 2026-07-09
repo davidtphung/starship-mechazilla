@@ -117,16 +117,7 @@ export function Starship({ selected, yOffset = 0, exploded = 0, section = false 
         <cylinderGeometry args={[R + 0.005, R + 0.005, H * 0.98, 32, 1, true, -0.4, 0.8]} />
       </mesh>
 
-      {/* Forward flaps (canards) */}
-      <group position={[R * 0.15, H * 0.78, 0]}>
-        <group position={[0, 0, R * 0.92]} rotation={[0, 0, 0]}>
-          <ShipFlap side={1} aft={false} selected={selected === "flaps"} />
-        </group>
-        <group position={[0, 0, -R * 0.92]} rotation={[0, Math.PI, 0]}>
-          <ShipFlap side={-1} aft={false} selected={selected === "flaps"} />
-        </group>
-      </group>
-      {/* better placement: flaps on sides of forward barrel */}
+      {/* Forward flaps (canards) — port / starboard */}
       <group position={[0, H * 0.8, 0]}>
         {[Math.PI * 0.5, -Math.PI * 0.5].map((a, i) => (
           <group key={i} position={[Math.cos(a) * (R + 0.1), 0, Math.sin(a) * (R + 0.1)]} rotation={[0, -a, 0]}>
