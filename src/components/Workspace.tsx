@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { AppHeader } from "@/components/AppHeader";
 import { SystemTree } from "@/components/SystemTree";
 import { InspectorPanel } from "@/components/InspectorPanel";
-import { ViewTray } from "@/components/ViewTray";
 import { useSceneStore } from "@/lib/store";
 import { getSystem } from "@/data/systems";
 
@@ -28,57 +27,24 @@ export function Workspace() {
   const sys = getSystem(selected);
 
   return (
-    <div className="globe-app">
+    <div className="app-shell">
       <a className="skip-link" href="#systems">
         Skip to systems
       </a>
 
-      <AppHeader partCount={2400} selectedLabel={sys.short} />
+      <AppHeader selectedLabel={sys.short} selectedName={sys.label} />
 
-      <section className="globe-stage" aria-label="3D launch complex workspace">
-        <div className="globe-canvas" aria-hidden="true">
-          <LaunchScene />
-        </div>
+      <div className="app-body">
+        <SystemTree />
 
-        <div className="stage-overlay">
-          <div className="stage-summary">
-            <p className="eyebrow">Orbital launch complex</p>
-            <h2>Mechazilla + Starship</h2>
-            <p>
-              Ultra-detailed technical assembly: Super Heavy, Ship, OLIT catch tower, OLM, and GSE — built as
-              dense procedural hardware for a studio concept render.
-            </p>
+        <main className="viewport" aria-label="3D launch complex">
+          <div className="viewport-canvas">
+            <LaunchScene />
           </div>
+        </main>
 
-          <div className="stage-stats" aria-label="Key metrics">
-            <div>
-              <span>Stack</span>
-              <strong className="font-mono">~121 m</strong>
-            </div>
-            <div>
-              <span>Booster</span>
-              <strong className="font-mono">33 R</strong>
-            </div>
-            <div>
-              <span>Ship</span>
-              <strong className="font-mono">6 R</strong>
-            </div>
-            <div>
-              <span>Tower</span>
-              <strong className="font-mono">OLIT</strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="stage-panels">
-          <div id="systems">
-            <SystemTree />
-          </div>
-          <InspectorPanel />
-        </div>
-
-        <ViewTray />
-      </section>
+        <InspectorPanel />
+      </div>
     </div>
   );
 }

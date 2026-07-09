@@ -22,11 +22,11 @@ export function InspectorPanel() {
   const sys = getSystem(selected);
 
   return (
-    <aside className="panel inspector glass" aria-label="Inspector">
-      <div className="panel-heading">
-        <p className="eyebrow">Inspector</p>
+    <aside className="sidebar sidebar-right" aria-label="Inspector">
+      <div className="sidebar-head">
         <h2>{sys.label}</h2>
       </div>
+
       <p className="inspector-desc">{sys.description}</p>
 
       <dl className="spec-grid">
@@ -39,13 +39,11 @@ export function InspectorPanel() {
       </dl>
 
       <div className="inspector-section">
-        <p className="section-title">
-          Display <span>viewport</span>
-        </p>
+        <p className="section-title">Display</p>
         <div className="switch-stack">
           <SwitchHud label="Auto-rotate" checked={autoRotate} onChange={setAutoRotate} />
-          <SwitchHud label="Part labels" checked={showLabels} onChange={setShowLabels} />
-          <SwitchHud label="Ground grid" checked={showGrid} onChange={setShowGrid} />
+          <SwitchHud label="Labels" checked={showLabels} onChange={setShowLabels} />
+          <SwitchHud label="Grid" checked={showGrid} onChange={setShowGrid} />
           <SwitchHud
             label="High quality"
             checked={quality === "high"}
@@ -55,12 +53,10 @@ export function InspectorPanel() {
       </div>
 
       <div className="inspector-section">
-        <p className="section-title">
-          Mechazilla <span>live pose</span>
-        </p>
+        <p className="section-title">Chopsticks</p>
         <label className="slider-field">
           <span>
-            Chopsticks <span className="font-mono">{Math.round(chopsticksOpen * 100)}%</span>
+            Open <span className="font-mono">{Math.round(chopsticksOpen * 100)}%</span>
           </span>
           <input
             type="range"
@@ -73,7 +69,7 @@ export function InspectorPanel() {
         </label>
         <label className="slider-field">
           <span>
-            Carriage height <span className="font-mono">{Math.round(carriageHeight * 100)}%</span>
+            Height <span className="font-mono">{Math.round(carriageHeight * 100)}%</span>
           </span>
           <input
             type="range"
@@ -86,11 +82,7 @@ export function InspectorPanel() {
         </label>
       </div>
 
-      <div className="inspector-foot">
-        <p>
-          Technical concept · white studio · public-domain configuration cues only. Not affiliated with SpaceX.
-        </p>
-      </div>
+      <p className="inspector-foot">Technical concept · not affiliated with SpaceX</p>
     </aside>
   );
 }

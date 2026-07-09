@@ -26,15 +26,10 @@ export function SystemTree() {
   const setSelected = useSceneStore((s) => s.setSelected);
 
   return (
-    <aside className="panel system-tree glass" aria-label="System tree">
-      <div className="panel-heading">
-        <p className="eyebrow">Vehicle &amp; Pad</p>
+    <aside id="systems" className="sidebar sidebar-left" aria-label="Systems">
+      <div className="sidebar-head">
         <h1>Systems</h1>
       </div>
-      <p className="panel-lede">
-        Select a subsystem to focus the technical model. Geometry follows public Starbase / flight-vehicle
-        documentation — no logos, studio concept render.
-      </p>
       <ul className="system-list">
         {ORDER.map((id) => {
           const node = SYSTEMS.find((s) => s.id === id)!;
@@ -48,7 +43,6 @@ export function SystemTree() {
               >
                 <span className="system-short font-mono">{node.short}</span>
                 <span className="system-label">{node.label}</span>
-                <span className={clsx("system-cat", node.category)}>{node.category}</span>
               </button>
             </li>
           );

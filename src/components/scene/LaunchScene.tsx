@@ -182,6 +182,7 @@ export function LaunchScene() {
   return (
     <div className="scene-root" data-system={label}>
       <Canvas
+        style={{ width: "100%", height: "100%", display: "block" }}
         shadows={quality === "high"}
         dpr={quality === "high" ? [1, 1.75] : [1, 1.25]}
         gl={{
